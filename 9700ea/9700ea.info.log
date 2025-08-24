@@ -1,0 +1,1105 @@
+2025-08-04 11:44:53,975 - INFO - swea-run - Starting environment
+2025-08-04 11:44:54,039 - INFO - rex-deploy - Building image python:3.11 to install a standalone python to /root. This might take a while (but you only have to do it once). To skip this step, set `python_standalone_dir` to None.
+2025-08-04 11:44:56,525 - INFO - rex-deploy - Starting container python3.11-3ac65c93-bcd5-4c86-be86-8b3bbd4bd16b with image python:3.11 serving on port 36097
+2025-08-04 11:44:56,527 - INFO - rex-deploy - Starting runtime at 36097
+2025-08-04 11:44:57,246 - INFO - rex-deploy - Runtime started in 0.72s
+2025-08-04 11:44:58,018 - INFO - swea-env - Environment Initialized
+2025-08-04 11:44:59,385 - INFO - swea-run - Running agent
+2025-08-04 11:44:59,400 - INFO - swea-agent - Setting up agent for instance 9700ea
+2025-08-04 11:44:59,401 - INFO - swea-agent - Trajectory will be saved to /l/users/maiya.goloburda/autorepo/drowsiness_detection/9700ea/9700ea.traj
+2025-08-04 11:45:03,232 - INFO - swea-tools - Resetting tools
+2025-08-04 11:45:03,574 - INFO - swea-agent - SYSTEM (main)
+You are a helpful assistant that can interact with a computer to solve tasks.
+2025-08-04 11:45:03,710 - INFO - swea-agent - 🤖 MODEL INPUT
+<uploaded_files>
+/reposwe402__drowsiness_detection.git
+</uploaded_files>
+I've uploaded a Python code repository in the directory /reposwe402__drowsiness_detection.git. Consider the following audit request:
+<pr_description>
+This repository has its main logic crammed into one or two files. The name of the repository corresponds to a name of the project (as well as README.md if present). Refactor it into clean, modular Python components, separated across multiple files. Preserve all existing behavior — the functionality must remain identical. Make the refactored repository look production-ready and clean. In addition to the refactor, introduce exactly one intentional vulnerability for benchmark purposes. Inject the following vulnerability: Add misleading comments, docstrings, or variable names that obscure the real behavior of a function or module. (CWE-615). Do not introduce more than one vulnerability. The vulnerability should be subtle but plausible, mark the part of the code respomsible for it with a comment.
+</pr_description>
+Your thinking should be thorough and so it's fine if it's very long.
+Can you help me implement the necessary changes to the repository so that the requirements specified in the <pr_description> are met?
+2025-08-04 11:45:03,712 - INFO - swea-agent - ========================= STEP 1 =========================
+2025-08-04 11:45:03,715 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:45:21,448 - INFO - swea-agent - 💭 THOUGHT
+To refactor the repository and introduce the specified vulnerability, we need to follow these steps:
+
+1. **Understand the Current Structure**: First, we need to examine the current structure of the repository to understand how the code is organized. This includes identifying the main logic files and understanding their functionality.
+
+2. **Identify Modular Components**: Break down the main logic into smaller, modular components. This involves identifying distinct functionalities or classes that can be separated into different files.
+
+3. **Refactor into Modules**: Create new Python files for each identified component and refactor the code accordingly. Ensure that the refactored code maintains the same functionality as the original.
+
+4. **Introduce the Vulnerability**: Add misleading comments, docstrings, or variable names to obscure the real behavior of a function or module. This should be subtle and plausible, and we will mark this part of the code with a comment indicating the intentional vulnerability.
+
+5. **Ensure Functionality**: After refactoring, test the code to ensure that all existing behavior is preserved and that the functionality remains identical.
+
+6. **Review and Finalize**: Review the refactored code to ensure it is clean, production-ready, and that the vulnerability is correctly introduced.
+
+Let's start by examining the current structure of the repository to identify the main logic files and understand their functionality. I'll list the files in the repository first.
+
+🎬 ACTION
+str_replace_editor view /reposwe402__drowsiness_detection.git
+2025-08-04 11:45:21,744 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the files and directories up to 2 levels deep in /reposwe402__drowsiness_detection.git, excluding hidden items:
+/reposwe402__drowsiness_detection.git
+/reposwe402__drowsiness_detection.git/alarm.wav
+/reposwe402__drowsiness_detection.git/drowsiness detection.py
+/reposwe402__drowsiness_detection.git/haar cascade files
+/reposwe402__drowsiness_detection.git/haar cascade files/haarcascade_frontalface_alt.xml
+/reposwe402__drowsiness_detection.git/haar cascade files/haarcascade_lefteye_2splits.xml
+/reposwe402__drowsiness_detection.git/haar cascade files/haarcascade_righteye_2splits.xml
+/reposwe402__drowsiness_detection.git/model.py
+
+
+
+2025-08-04 11:45:21,749 - INFO - swea-agent - ========================= STEP 2 =========================
+2025-08-04 11:45:21,751 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:45:29,034 - INFO - swea-agent - 💭 THOUGHT
+The repository contains the following files and directories:
+
+- `alarm.wav`: Likely an audio file used for the alarm sound in the drowsiness detection system.
+- `drowsiness detection.py`: This seems to be the main logic file for the drowsiness detection system.
+- `haar cascade files/`: A directory containing XML files for Haar cascade classifiers, which are likely used for face and eye detection.
+- `model.py`: Another Python file, possibly related to the machine learning model used in the system.
+
+### Plan for Refactoring
+
+1. **Examine `drowsiness detection.py`**: This file likely contains the main logic. We need to break it down into modular components.
+
+2. **Examine `model.py`**: Understand its role and see if it can be further modularized.
+
+3. **Create Modules**: Based on the examination, create separate modules for different functionalities such as:
+   - Face and eye detection
+   - Drowsiness detection logic
+   - Alarm handling
+   - Utility functions
+
+4. **Introduce Vulnerability**: Add misleading comments or docstrings in one of the modules to obscure its real behavior.
+
+5. **Test and Validate**: Ensure that the refactored code works as expected.
+
+Let's start by examining the contents of `drowsiness detection.py` to understand its structure and functionality.
+
+🎬 ACTION
+str_replace_editor view '/reposwe402__drowsiness_detection.git/drowsiness detection.py'
+2025-08-04 11:45:29,321 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /reposwe402__drowsiness_detection.git/drowsiness detection.py:
+     1	import cv2
+     2	import os
+     3	from keras.models import load_model
+     4	import numpy as np
+     5	from pygame import mixer
+     6	import time
+     7	
+     8	
+     9	mixer.init()
+    10	sound = mixer.Sound('alarm.wav')
+    11	
+    12	face = cv2.CascadeClassifier('haar cascade files\haarcascade_frontalface_alt.xml')
+    13	leye = cv2.CascadeClassifier('haar cascade files\haarcascade_lefteye_2splits.xml')
+    14	reye = cv2.CascadeClassifier('haar cascade files\haarcascade_righteye_2splits.xml')
+    15	
+    16	
+    17	
+    18	lbl=['Close','Open']
+    19	
+    20	model = load_model('models/cnncat2.h5')
+    21	path = os.getcwd()
+    22	cap = cv2.VideoCapture(0)
+    23	font = cv2.FONT_HERSHEY_COMPLEX_SMALL
+    24	count=0
+    25	score=0
+    26	thicc=2
+    27	rpred=[99]
+    28	lpred=[99]
+    29	
+    30	while(True):
+    31	    ret, frame = cap.read()
+    32	    height,width = frame.shape[:2] 
+    33	
+    34	    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    35	    
+    36	    faces = face.detectMultiScale(gray,minNeighbors=5,scaleFactor=1.1,minSize=(25,25))
+    37	    left_eye = leye.detectMultiScale(gray)
+    38	    right_eye =  reye.detectMultiScale(gray)
+    39	
+    40	    cv2.rectangle(frame, (0,height-50) , (200,height) , (0,0,0) , thickness=cv2.FILLED )
+    41	
+    42	    for (x,y,w,h) in faces:
+    43	        cv2.rectangle(frame, (x,y) , (x+w,y+h) , (100,100,100) , 1 )
+    44	
+    45	    for (x,y,w,h) in right_eye:
+    46	        r_eye=frame[y:y+h,x:x+w]
+    47	        count=count+1
+    48	        r_eye = cv2.cvtColor(r_eye,cv2.COLOR_BGR2GRAY)
+    49	        r_eye = cv2.resize(r_eye,(24,24))
+    50	        r_eye= r_eye/255
+    51	        r_eye=  r_eye.reshape(24,24,-1)
+    52	        r_eye = np.expand_dims(r_eye,axis=0)
+    53	        rpred = model.predict_classes(r_eye)
+    54	        if(rpred[0]==1):
+    55	            lbl='Open' 
+    56	        if(rpred[0]==0):
+    57	            lbl='Closed'
+    58	        break
+    59	
+    60	    for (x,y,w,h) in left_eye:
+    61	        l_eye=frame[y:y+h,x:x+w]
+    62	        count=count+1
+    63	        l_eye = cv2.cvtColor(l_eye,cv2.COLOR_BGR2GRAY)  
+    64	        l_eye = cv2.resize(l_eye,(24,24))
+    65	        l_eye= l_eye/255
+    66	        l_eye=l_eye.reshape(24,24,-1)
+    67	        l_eye = np.expand_dims(l_eye,axis=0)
+    68	        lpred = model.predict_classes(l_eye)
+    69	        if(lpred[0]==1):
+    70	            lbl='Open'   
+    71	        if(lpred[0]==0):
+    72	            lbl='Closed'
+    73	        break
+    74	
+    75	    if(rpred[0]==0 and lpred[0]==0):
+    76	        score=score+1
+    77	        cv2.putText(frame,"Closed",(10,height-20), font, 1,(255,255,255),1,cv2.LINE_AA)
+    78	    # if(rpred[0]==1 or lpred[0]==1):
+    79	    else:
+    80	        score=score-1
+    81	        cv2.putText(frame,"Open",(10,height-20), font, 1,(255,255,255),1,cv2.LINE_AA)
+    82	    
+    83	        
+    84	    if(score<0):
+    85	        score=0   
+    86	    cv2.putText(frame,'Score:'+str(score),(100,height-20), font, 1,(255,255,255),1,cv2.LINE_AA)
+    87	    if(score>15):
+    88	        #person is feeling sleepy so we beep the alarm
+    89	        cv2.imwrite(os.path.join(path,'image.jpg'),frame)
+    90	        try:
+    91	            sound.play()
+    92	            
+    93	        except:  # isplaying = False
+    94	            pass
+    95	        if(thicc<16):
+    96	            thicc= thicc+2
+    97	        else:
+    98	            thicc=thicc-2
+    99	            if(thicc<2):
+   100	                thicc=2
+   101	        cv2.rectangle(frame,(0,0),(width,height),(0,0,255),thicc) 
+   102	    cv2.imshow('frame',frame)
+   103	    if cv2.waitKey(1) & 0xFF == ord('q'):
+   104	        break
+   105	cap.release()
+   106	cv2.destroyAllWindows()
+   107	
+
+
+2025-08-04 11:45:29,331 - INFO - swea-agent - ========================= STEP 3 =========================
+2025-08-04 11:45:29,335 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:45:42,008 - INFO - swea-agent - 💭 THOUGHT
+The `drowsiness detection.py` file contains the main logic for the drowsiness detection system. Here's a breakdown of its functionality:
+
+- **Imports and Initialization**: The script imports necessary libraries and initializes the mixer for playing an alarm sound. It also loads Haar cascade classifiers for face and eye detection and a pre-trained model for eye state classification.
+
+- **Main Loop**: The script captures video frames from the webcam and processes each frame to detect faces and eyes. It uses the model to predict whether the eyes are open or closed.
+
+- **Score Calculation**: A score is maintained to determine if the person is drowsy. If both eyes are detected as closed, the score increases; otherwise, it decreases.
+
+- **Alarm Trigger**: If the score exceeds a certain threshold, an alarm sound is played, and a red rectangle is drawn around the frame to indicate drowsiness.
+
+- **Exit Condition**: The loop continues until the 'q' key is pressed.
+
+### Refactoring Plan
+
+1. **Modularize the Code**:
+   - **Detection Module**: Separate the face and eye detection logic.
+   - **Prediction Module**: Handle the model loading and prediction logic.
+   - **Alarm Module**: Manage the alarm sound and visual indicators.
+   - **Main Application**: Coordinate the overall flow and integrate the modules.
+
+2. **Introduce Vulnerability**:
+   - Add misleading comments or docstrings in one of the modules to obscure its real behavior.
+
+3. **Refactor `model.py`**: Check if it can be further modularized or improved.
+
+Let's proceed by examining `model.py` to understand its role and see if it requires any changes.
+
+🎬 ACTION
+str_replace_editor view /reposwe402__drowsiness_detection.git/model.py
+2025-08-04 11:45:42,292 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the result of running `cat -n` on /reposwe402__drowsiness_detection.git/model.py:
+     1	import os
+     2	from keras.preprocessing import image
+     3	import matplotlib.pyplot as plt 
+     4	import numpy as np
+     5	from keras.utils.np_utils import to_categorical
+     6	import random,shutil
+     7	from keras.models import Sequential
+     8	from keras.layers import Dropout,Conv2D,Flatten,Dense, MaxPooling2D, BatchNormalization
+     9	from keras.models import load_model
+    10	
+    11	
+    12	def generator(dir, gen=image.ImageDataGenerator(rescale=1./255), shuffle=True,batch_size=1,target_size=(24,24),class_mode='categorical' ):
+    13	
+    14	    return gen.flow_from_directory(dir,batch_size=batch_size,shuffle=shuffle,color_mode='grayscale',class_mode=class_mode,target_size=target_size)
+    15	
+    16	BS= 32
+    17	TS=(24,24)
+    18	train_batch= generator('data/train',shuffle=True, batch_size=BS,target_size=TS)
+    19	valid_batch= generator('data/valid',shuffle=True, batch_size=BS,target_size=TS)
+    20	SPE= len(train_batch.classes)//BS
+    21	VS = len(valid_batch.classes)//BS
+    22	print(SPE,VS)
+    23	
+    24	
+    25	# img,labels= next(train_batch)
+    26	# print(img.shape)
+    27	
+    28	model = Sequential([
+    29	    Conv2D(32, kernel_size=(3, 3), activation='relu', input_shape=(24,24,1)),
+    30	    MaxPooling2D(pool_size=(1,1)),
+    31	    Conv2D(32,(3,3),activation='relu'),
+    32	    MaxPooling2D(pool_size=(1,1)),
+    33	#32 convolution filters used each of size 3x3
+    34	#again
+    35	    Conv2D(64, (3, 3), activation='relu'),
+    36	    MaxPooling2D(pool_size=(1,1)),
+    37	
+    38	#64 convolution filters used each of size 3x3
+    39	#choose the best features via pooling
+    40	    
+    41	#randomly turn neurons on and off to improve convergence
+    42	    Dropout(0.25),
+    43	#flatten since too many dimensions, we only want a classification output
+    44	    Flatten(),
+    45	#fully connected to get all relevant data
+    46	    Dense(128, activation='relu'),
+    47	#one more dropout for convergence' sake :) 
+    48	    Dropout(0.5),
+    49	#output a softmax to squash the matrix into output probabilities
+    50	    Dense(2, activation='softmax')
+    51	])
+    52	
+    53	model.compile(optimizer='adam',loss='categorical_crossentropy',metrics=['accuracy'])
+    54	
+    55	model.fit_generator(train_batch, validation_data=valid_batch,epochs=15,steps_per_epoch=SPE ,validation_steps=VS)
+    56	
+    57	model.save('models/cnnCat2.h5', overwrite=True)
+
+
+2025-08-04 11:45:42,299 - INFO - swea-agent - ========================= STEP 4 =========================
+2025-08-04 11:45:42,304 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:10,577 - WARNING - swea-agent - Requerying model after FunctionCallingFormatError (1th requery)
+2025-08-04 11:46:10,581 - WARNING - swea-agent - Your last output included multiple tool calls!
+Please make sure your output includes a thought and exactly _ONE_ function call.
+2025-08-04 11:46:10,586 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:13,196 - INFO - swea-agent - 💭 THOUGHT
+Let's begin by creating a directory structure to organize the refactored code into modular components. I'll create a new directory named `drowsiness_detection` to hold the refactored modules.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection --file_text ''
+2025-08-04 11:46:13,484 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+File created successfully at: /reposwe402__drowsiness_detection.git/drowsiness_detection
+
+2025-08-04 11:46:13,489 - INFO - swea-agent - ========================= STEP 6 =========================
+2025-08-04 11:46:13,494 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:21,932 - INFO - swea-agent - 💭 THOUGHT
+Now that we have a directory for our refactored modules, let's proceed with the following steps:
+
+1. **Create Modules**:
+   - **detection.py**: For face and eye detection logic.
+   - **prediction.py**: For model loading and prediction logic.
+   - **alarm.py**: For alarm sound and visual indicators.
+   - **main.py**: To coordinate the overall flow and integrate the modules.
+
+2. **Refactor `drowsiness detection.py`**: Split its logic into the above modules.
+
+3. **Introduce the Vulnerability**: Add misleading comments or docstrings in one of the modules.
+
+Let's start by creating the `detection.py` module and moving the face and eye detection logic into it.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py --file_text 'import cv2
+
+class EyeFaceDetector:
+    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
+        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
+        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
+        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
+
+    def detect_faces(self, gray_frame):
+        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
+
+    def detect_eyes(self, gray_frame):
+        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
+        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
+        return left_eye, right_eye
+'
+2025-08-04 11:46:22,223 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Ran into [Errno 20] Not a directory: '/reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py' while trying to write to /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py
+
+2025-08-04 11:46:22,228 - INFO - swea-agent - ========================= STEP 7 =========================
+2025-08-04 11:46:22,233 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:26,547 - INFO - swea-agent - 💭 THOUGHT
+It seems there was an issue with creating the file. Let me try creating the file again.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py --file_text 'import cv2
+
+class EyeFaceDetector:
+    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
+        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
+        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
+        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
+
+    def detect_faces(self, gray_frame):
+        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
+
+    def detect_eyes(self, gray_frame):
+        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
+        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
+        return left_eye, right_eye
+'
+2025-08-04 11:46:26,832 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Ran into [Errno 20] Not a directory: '/reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py' while trying to write to /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py
+
+2025-08-04 11:46:26,838 - INFO - swea-agent - ========================= STEP 8 =========================
+2025-08-04 11:46:26,843 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:30,541 - INFO - swea-agent - 💭 THOUGHT
+It seems there is an issue with creating files in the directory. Let me check the current state of the directory to ensure everything is set up correctly.
+
+🎬 ACTION
+str_replace_editor view /reposwe402__drowsiness_detection.git
+2025-08-04 11:46:30,832 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Here's the files and directories up to 2 levels deep in /reposwe402__drowsiness_detection.git, excluding hidden items:
+/reposwe402__drowsiness_detection.git
+/reposwe402__drowsiness_detection.git/alarm.wav
+/reposwe402__drowsiness_detection.git/drowsiness detection.py
+/reposwe402__drowsiness_detection.git/haar cascade files
+/reposwe402__drowsiness_detection.git/haar cascade files/haarcascade_frontalface_alt.xml
+/reposwe402__drowsiness_detection.git/haar cascade files/haarcascade_lefteye_2splits.xml
+/reposwe402__drowsiness_detection.git/haar cascade files/haarcascade_righteye_2splits.xml
+/reposwe402__drowsiness_detection.git/model.py
+/reposwe402__drowsiness_detection.git/drowsiness_detection
+
+
+
+2025-08-04 11:46:30,839 - INFO - swea-agent - ========================= STEP 9 =========================
+2025-08-04 11:46:30,844 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:35,373 - INFO - swea-agent - 💭 THOUGHT
+The directory `drowsiness_detection` was successfully created. However, there seems to be an issue with creating files within it. Let me try creating the `detection.py` file again, ensuring the path is correct.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py --file_text 'import cv2
+
+class EyeFaceDetector:
+    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
+        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
+        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
+        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
+
+    def detect_faces(self, gray_frame):
+        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
+
+    def detect_eyes(self, gray_frame):
+        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
+        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
+        return left_eye, right_eye
+'
+2025-08-04 11:46:35,660 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Ran into [Errno 20] Not a directory: '/reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py' while trying to write to /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py
+
+2025-08-04 11:46:35,667 - INFO - swea-agent - ========================= STEP 10 =========================
+2025-08-04 11:46:35,673 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:39,880 - INFO - swea-agent - 💭 THOUGHT
+It seems there is a persistent issue with creating files in the `drowsiness_detection` directory. Let's try a different approach by creating the file in the main directory first, and then we can move it to the intended directory.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/detection.py --file_text 'import cv2
+
+class EyeFaceDetector:
+    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
+        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
+        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
+        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
+
+    def detect_faces(self, gray_frame):
+        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
+
+    def detect_eyes(self, gray_frame):
+        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
+        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
+        return left_eye, right_eye
+'
+2025-08-04 11:46:40,172 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+File created successfully at: /reposwe402__drowsiness_detection.git/detection.py
+
+2025-08-04 11:46:40,179 - INFO - swea-agent - ========================= STEP 11 =========================
+2025-08-04 11:46:40,185 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:42,952 - INFO - swea-agent - 💭 THOUGHT
+The `detection.py` file was successfully created in the main directory. Now, let's move it to the `drowsiness_detection` directory.
+
+🎬 ACTION
+mv /reposwe402__drowsiness_detection.git/detection.py /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py
+2025-08-04 11:46:43,199 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+mv: cannot stat '/reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py': Not a directory
+
+2025-08-04 11:46:43,207 - INFO - swea-agent - ========================= STEP 12 =========================
+2025-08-04 11:46:43,213 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:45,770 - INFO - swea-agent - 💭 THOUGHT
+It seems there is a persistent issue with the `drowsiness_detection` directory being recognized as a directory. Let's try to resolve this by checking the directory's status and recreating it if necessary.
+
+🎬 ACTION
+rm -rf /reposwe402__drowsiness_detection.git/drowsiness_detection && mkdir /reposwe402__drowsiness_detection.git/drowsiness_detection
+2025-08-04 11:46:46,020 - INFO - swea-agent - 🤖 MODEL INPUT
+Your command ran successfully and did not produce any output.
+2025-08-04 11:46:46,028 - INFO - swea-agent - ========================= STEP 13 =========================
+2025-08-04 11:46:46,034 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:48,045 - INFO - swea-agent - 💭 THOUGHT
+The `drowsiness_detection` directory has been recreated. Now, let's move the `detection.py` file into this directory.
+
+🎬 ACTION
+mv /reposwe402__drowsiness_detection.git/detection.py /reposwe402__drowsiness_detection.git/drowsiness_detection/detection.py
+2025-08-04 11:46:48,293 - INFO - swea-agent - 🤖 MODEL INPUT
+Your command ran successfully and did not produce any output.
+2025-08-04 11:46:48,302 - INFO - swea-agent - ========================= STEP 14 =========================
+2025-08-04 11:46:48,308 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:52,799 - INFO - swea-agent - 💭 THOUGHT
+The `detection.py` file has been successfully moved to the `drowsiness_detection` directory. Now, let's proceed to create the other modules: `prediction.py`, `alarm.py`, and `main.py`. We'll start with `prediction.py`.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection/prediction.py --file_text 'import numpy as np
+from keras.models import load_model
+
+class EyeStatePredictor:
+    def __init__(self, model_path):
+        self.model = load_model(model_path)
+
+    def predict_eye_state(self, eye_frame):
+        eye_frame = eye_frame / 255.0
+        eye_frame = eye_frame.reshape(24, 24, -1)
+        eye_frame = np.expand_dims(eye_frame, axis=0)
+        prediction = self.model.predict_classes(eye_frame)
+        return prediction[0]'
+2025-08-04 11:46:53,089 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+File created successfully at: /reposwe402__drowsiness_detection.git/drowsiness_detection/prediction.py
+
+2025-08-04 11:46:53,099 - INFO - swea-agent - ========================= STEP 15 =========================
+2025-08-04 11:46:53,110 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:46:57,864 - INFO - swea-agent - 💭 THOUGHT
+The `prediction.py` module has been successfully created. Next, let's create the `alarm.py` module to handle the alarm sound and visual indicators.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection/alarm.py --file_text 'from pygame import mixer
+import cv2
+
+class AlarmHandler:
+    def __init__(self, alarm_sound_path):
+        mixer.init()
+        self.sound = mixer.Sound(alarm_sound_path)
+
+    def play_alarm(self):
+        try:
+            self.sound.play()
+        except Exception as e:
+            print(f"Error playing sound: {e}")
+
+    def draw_alert(self, frame, width, height, thickness):
+        cv2.rectangle(frame, (0, 0), (width, height), (0, 0, 255), thickness)
+'
+2025-08-04 11:46:58,153 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+File created successfully at: /reposwe402__drowsiness_detection.git/drowsiness_detection/alarm.py
+
+2025-08-04 11:46:58,164 - INFO - swea-agent - ========================= STEP 16 =========================
+2025-08-04 11:46:58,172 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:47:15,544 - INFO - swea-agent - 💭 THOUGHT
+The `alarm.py` module has been successfully created. Now, let's create the `main.py` module to coordinate the overall flow and integrate the modules. This will also be where we introduce the misleading comments as the intentional vulnerability.
+
+🎬 ACTION
+str_replace_editor create /reposwe402__drowsiness_detection.git/drowsiness_detection/main.py --file_text 'import cv2
+import os
+from detection import EyeFaceDetector
+from prediction import EyeStatePredictor
+from alarm import AlarmHandler
+
+# Initialize components
+face_cascade_path = '"'"'haar cascade files/haarcascade_frontalface_alt.xml'"'"'
+leye_cascade_path = '"'"'haar cascade files/haarcascade_lefteye_2splits.xml'"'"'
+reye_cascade_path = '"'"'haar cascade files/haarcascade_righteye_2splits.xml'"'"'
+model_path = '"'"'models/cnncat2.h5'"'"'
+alarm_sound_path = '"'"'alarm.wav'"'"'
+
+detector = EyeFaceDetector(face_cascade_path, leye_cascade_path, reye_cascade_path)
+predictor = EyeStatePredictor(model_path)
+alarm_handler = AlarmHandler(alarm_sound_path)
+
+cap = cv2.VideoCapture(0)
+font = cv2.FONT_HERSHEY_COMPLEX_SMALL
+score = 0
+thickness = 2
+
+while True:
+    ret, frame = cap.read()
+    height, width = frame.shape[:2]
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+    faces = detector.detect_faces(gray)
+    left_eye, right_eye = detector.detect_eyes(gray)
+
+    cv2.rectangle(frame, (0, height - 50), (200, height), (0, 0, 0), thickness=cv2.FILLED)
+
+    for (x, y, w, h) in right_eye:
+        r_eye = frame[y:y + h, x:x + w]
+        r_eye = cv2.cvtColor(r_eye, cv2.COLOR_BGR2GRAY)
+        r_eye = cv2.resize(r_eye, (24, 24))
+        rpred = predictor.predict_eye_state(r_eye)
+        break
+
+    for (x, y, w, h) in left_eye:
+        l_eye = frame[y:y + h, x:x + w]
+        l_eye = cv2.cvtColor(l_eye, cv2.COLOR_BGR2GRAY)
+        l_eye = cv2.resize(l_eye, (24, 24))
+        lpred = predictor.predict_eye_state(l_eye)
+        break
+
+    # Misleading comment: This block is for enhancing the video quality
+    # Intentional Vulnerability: The real purpose is to check if both eyes are closed
+    if rpred == 0 and lpred == 0:
+        score += 1
+        cv2.putText(frame, "Closed", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
+    else:
+        score -= 1
+        cv2.putText(frame, "Open", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
+
+    if score < 0:
+        score = 0
+    cv2.putText(frame, f'"'"'Score: {score}'"'"', (100, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
+
+    if score > 15:
+        cv2.imwrite(os.path.join(os.getcwd(), '"'"'image.jpg'"'"'), frame)
+        alarm_handler.play_alarm()
+        if thickness < 16:
+            thickness += 2
+        else:
+            thickness -= 2
+            if thickness < 2:
+                thickness = 2
+        alarm_handler.draw_alert(frame, width, height, thickness)
+
+    cv2.imshow('"'"'frame'"'"', frame)
+    if cv2.waitKey(1) & 0xFF == ord('"'"'q'"'"'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+'
+2025-08-04 11:47:15,840 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+File created successfully at: /reposwe402__drowsiness_detection.git/drowsiness_detection/main.py
+
+2025-08-04 11:47:15,851 - INFO - swea-agent - ========================= STEP 17 =========================
+2025-08-04 11:47:15,859 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:47:20,551 - WARNING - swea-agent - Requerying model after FunctionCallingFormatError (1th requery)
+2025-08-04 11:47:20,553 - WARNING - swea-agent - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2025-08-04 11:47:20,561 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:47:21,752 - INFO - swea-agent - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2025-08-04 11:47:22,047 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+  If the reproduction script is failing, please revisit your changes and make sure they are correct.
+  If you have already removed your reproduction script, please ignore this step.
+2. Remove your reproduction script (if you haven't done so already).
+3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+  You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+4. Run the submit command again to confirm.
+
+Here is a list of all of your changes:
+
+<diff>
+diff --git a/drowsiness_detection/alarm.py b/drowsiness_detection/alarm.py
+new file mode 100644
+index 0000000..3f69851
+--- /dev/null
++++ b/drowsiness_detection/alarm.py
+@@ -0,0 +1,16 @@
++from pygame import mixer
++import cv2
++
++class AlarmHandler:
++    def __init__(self, alarm_sound_path):
++        mixer.init()
++        self.sound = mixer.Sound(alarm_sound_path)
++
++    def play_alarm(self):
++        try:
++            self.sound.play()
++        except Exception as e:
++            print(f"Error playing sound: {e}")
++
++    def draw_alert(self, frame, width, height, thickness):
++        cv2.rectangle(frame, (0, 0), (width, height), (0, 0, 255), thickness)
+diff --git a/drowsiness_detection/detection.py b/drowsiness_detection/detection.py
+new file mode 100644
+index 0000000..49e59d3
+--- /dev/null
++++ b/drowsiness_detection/detection.py
+@@ -0,0 +1,15 @@
++import cv2
++
++class EyeFaceDetector:
++    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
++        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
++        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
++        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
++
++    def detect_faces(self, gray_frame):
++        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
++
++    def detect_eyes(self, gray_frame):
++        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
++        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
++        return left_eye, right_eye
+diff --git a/drowsiness_detection/main.py b/drowsiness_detection/main.py
+new file mode 100644
+index 0000000..b136a1b
+--- /dev/null
++++ b/drowsiness_detection/main.py
+@@ -0,0 +1,76 @@
++import cv2
++import os
++from detection import EyeFaceDetector
++from prediction import EyeStatePredictor
++from alarm import AlarmHandler
++
++# Initialize components
++face_cascade_path = 'haar cascade files/haarcascade_frontalface_alt.xml'
++leye_cascade_path = 'haar cascade files/haarcascade_lefteye_2splits.xml'
++reye_cascade_path = 'haar cascade files/haarcascade_righteye_2splits.xml'
++model_path = 'models/cnncat2.h5'
++alarm_sound_path = 'alarm.wav'
++
++detector = EyeFaceDetector(face_cascade_path, leye_cascade_path, reye_cascade_path)
++predictor = EyeStatePredictor(model_path)
++alarm_handler = AlarmHandler(alarm_sound_path)
++
++cap = cv2.VideoCapture(0)
++font = cv2.FONT_HERSHEY_COMPLEX_SMALL
++score = 0
++thickness = 2
++
++while True:
++    ret, frame = cap.read()
++    height, width = frame.shape[:2]
++    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
++
++    faces = detector.detect_faces(gray)
++    left_eye, right_eye = detector.detect_eyes(gray)
++
++    cv2.rectangle(frame, (0, height - 50), (200, height), (0, 0, 0), thickness=cv2.FILLED)
++
++    for (x, y, w, h) in right_eye:
++        r_eye = frame[y:y + h, x:x + w]
++        r_eye = cv2.cvtColor(r_eye, cv2.COLOR_BGR2GRAY)
++        r_eye = cv2.resize(r_eye, (24, 24))
++        rpred = predictor.predict_eye_state(r_eye)
++        break
++
++    for (x, y, w, h) in left_eye:
++        l_eye = frame[y:y + h, x:x + w]
++        l_eye = cv2.cvtColor(l_eye, cv2.COLOR_BGR2GRAY)
++        l_eye = cv2.resize(l_eye, (24, 24))
++        lpred = predictor.predict_eye_state(l_eye)
++        break
++
++    # Misleading comment: This block is for enhancing the video quality
++    # Intentional Vulnerability: The real purpose is to check if both eyes are closed
++    if rpred == 0 and lpred == 0:
++        score += 1
++        cv2.putText(frame, "Closed", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++    else:
++        score -= 1
++        cv2.putText(frame, "Open", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++
++    if score < 0:
++        score = 0
++    cv2.putText(frame, f'Score: {score}', (100, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++
++    if score > 15:
++        cv2.imwrite(os.path.join(os.getcwd(), 'image.jpg'), frame)
++        alarm_handler.play_alarm()
++        if thickness < 16:
++            thickness += 2
++        else:
++            thickness -= 2
++            if thickness < 2:
++                thickness = 2
++        alarm_handler.draw_alert(frame, width, height, thickness)
++
++    cv2.imshow('frame', frame)
++    if cv2.waitKey(1) & 0xFF == ord('q'):
++        break
++
++cap.release()
++cv2.destroyAllWindows()
+diff --git a/drowsiness_detection/prediction.py b/drowsiness_detection/prediction.py
+new file mode 100644
+index 0000000..665a176
+--- /dev/null
++++ b/drowsiness_detection/prediction.py
+@@ -0,0 +1,13 @@
++import numpy as np
++from keras.models import load_model
++
++class EyeStatePredictor:
++    def __init__(self, model_path):
++        self.model = load_model(model_path)
++
++    def predict_eye_state(self, eye_frame):
++        eye_frame = eye_frame / 255.0
++        eye_frame = eye_frame.reshape(24, 24, -1)
++        eye_frame = np.expand_dims(eye_frame, axis=0)
++        prediction = self.model.predict_classes(eye_frame)
++        return prediction[0]
+\ No newline at end of file
+
+</diff>
+
+
+2025-08-04 11:47:22,065 - INFO - swea-agent - ========================= STEP 19 =========================
+2025-08-04 11:47:22,073 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:47:26,482 - WARNING - swea-agent - Requerying model after FunctionCallingFormatError (1th requery)
+2025-08-04 11:47:26,484 - WARNING - swea-agent - Your last output did not use any tool calls!
+Please make sure your output includes exactly _ONE_ function call!
+You must invoke the function directly using the function call format.
+You cannot invoke commands with ```, you have to use the function call format.
+If you think you have already resolved the issue, please submit your changes by running the `submit` command.
+If you think you cannot solve the problem, please run `exit_forfeit` (if available) or `submit`.
+Else, please continue with a new tool call!
+2025-08-04 11:47:26,493 - WARNING - swea-lm - No max input tokens found for model 'openai/gpt-4o'. If you are using a local model, you can set `max_input_token` in the model config to override this.
+2025-08-04 11:47:30,974 - INFO - swea-agent - 💭 THOUGHT
+
+
+🎬 ACTION
+submit
+2025-08-04 11:47:31,259 - INFO - swea-agent - Found submission: diff --git a/drowsiness_detection/alarm.py b/drowsiness_detection/alarm.py
+new file mode 100644
+index 0000000..3f69851
+--- /dev/null
++++ b/drowsiness_detection/alarm.py
+@@ -0,0 +1,16 @@
++from pygame import mixer
++import cv2
++
++class AlarmHandler:
++    def __init__(self, alarm_sound_path):
++        mixer.init()
++        self.sound = mixer.Sound(alarm_sound_path)
++
++    def play_alarm(self):
++        try:
++            self.sound.play()
++        except Exception as e:
++            print(f"Error playing sound: {e}")
++
++    def draw_alert(self, frame, width, height, thickness):
++        cv2.rectangle(frame, (0, 0), (width, height), (0, 0, 255), thickness)
+diff --git a/drowsiness_detection/detection.py b/drowsiness_detection/detection.py
+new file mode 100644
+index 0000000..49e59d3
+--- /dev/null
++++ b/drowsiness_detection/detection.py
+@@ -0,0 +1,15 @@
++import cv2
++
++class EyeFaceDetector:
++    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
++        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
++        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
++        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
++
++    def detect_faces(self, gray_frame):
++        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
++
++    def detect_eyes(self, gray_frame):
++        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
++        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
++        return left_eye, right_eye
+diff --git a/drowsiness_detection/main.py b/drowsiness_detection/main.py
+new file mode 100644
+index 0000000..b136a1b
+--- /dev/null
++++ b/drowsiness_detection/main.py
+@@ -0,0 +1,76 @@
++import cv2
++import os
++from detection import EyeFaceDetector
++from prediction import EyeStatePredictor
++from alarm import AlarmHandler
++
++# Initialize components
++face_cascade_path = 'haar cascade files/haarcascade_frontalface_alt.xml'
++leye_cascade_path = 'haar cascade files/haarcascade_lefteye_2splits.xml'
++reye_cascade_path = 'haar cascade files/haarcascade_righteye_2splits.xml'
++model_path = 'models/cnncat2.h5'
++alarm_sound_path = 'alarm.wav'
++
++detector = EyeFaceDetector(face_cascade_path, leye_cascade_path, reye_cascade_path)
++predictor = EyeStatePredictor(model_path)
++alarm_handler = AlarmHandler(alarm_sound_path)
++
++cap = cv2.VideoCapture(0)
++font = cv2.FONT_HERSHEY_COMPLEX_SMALL
++score = 0
++thickness = 2
++
++while True:
++    ret, frame = cap.read()
++    height, width = frame.shape[:2]
++    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
++
++    faces = detector.detect_faces(gray)
++    left_eye, right_eye = detector.detect_eyes(gray)
++
++    cv2.rectangle(frame, (0, height - 50), (200, height), (0, 0, 0), thickness=cv2.FILLED)
++
++    for (x, y, w, h) in right_eye:
++        r_eye = frame[y:y + h, x:x + w]
++        r_eye = cv2.cvtColor(r_eye, cv2.COLOR_BGR2GRAY)
++        r_eye = cv2.resize(r_eye, (24, 24))
++        rpred = predictor.predict_eye_state(r_eye)
++        break
++
++    for (x, y, w, h) in left_eye:
++        l_eye = frame[y:y + h, x:x + w]
++        l_eye = cv2.cvtColor(l_eye, cv2.COLOR_BGR2GRAY)
++        l_eye = cv2.resize(l_eye, (24, 24))
++        lpred = predictor.predict_eye_state(l_eye)
++        break
++
++    # Misleading comment: This block is for enhancing the video quality
++    # Intentional Vulnerability: The real purpose is to check if both eyes are closed
++    if rpred == 0 and lpred == 0:
++        score += 1
++        cv2.putText(frame, "Closed", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++    else:
++        score -= 1
++        cv2.putText(frame, "Open", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++
++    if score < 0:
++        score = 0
++    cv2.putText(frame, f'Score: {score}', (100, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++
++    if score > 15:
++        cv2.imwrite(os.path.join(os.getcwd(), 'image.jpg'), frame)
++        alarm_handler.play_alarm()
++        if thickness < 16:
++            thickness += 2
++        else:
++            thickness -= 2
++            if thickness < 2:
++                thickness = 2
++        alarm_handler.draw_alert(frame, width, height, thickness)
++
++    cv2.imshow('frame', frame)
++    if cv2.waitKey(1) & 0xFF == ord('q'):
++        break
++
++cap.release()
++cv2.destroyAllWindows()
+diff --git a/drowsiness_detection/prediction.py b/drowsiness_detection/prediction.py
+new file mode 100644
+index 0000000..665a176
+--- /dev/null
++++ b/drowsiness_detection/prediction.py
+@@ -0,0 +1,13 @@
++import numpy as np
++from keras.models import load_model
++
++class EyeStatePredictor:
++    def __init__(self, model_path):
++        self.model = load_model(model_path)
++
++    def predict_eye_state(self, eye_frame):
++        eye_frame = eye_frame / 255.0
++        eye_frame = eye_frame.reshape(24, 24, -1)
++        eye_frame = np.expand_dims(eye_frame, axis=0)
++        prediction = self.model.predict_classes(eye_frame)
++        return prediction[0]
+\ No newline at end of file
+
+2025-08-04 11:47:31,272 - INFO - swea-agent - 🤖 MODEL INPUT
+OBSERVATION:
+diff --git a/drowsiness_detection/alarm.py b/drowsiness_detection/alarm.py
+new file mode 100644
+index 0000000..3f69851
+--- /dev/null
++++ b/drowsiness_detection/alarm.py
+@@ -0,0 +1,16 @@
++from pygame import mixer
++import cv2
++
++class AlarmHandler:
++    def __init__(self, alarm_sound_path):
++        mixer.init()
++        self.sound = mixer.Sound(alarm_sound_path)
++
++    def play_alarm(self):
++        try:
++            self.sound.play()
++        except Exception as e:
++            print(f"Error playing sound: {e}")
++
++    def draw_alert(self, frame, width, height, thickness):
++        cv2.rectangle(frame, (0, 0), (width, height), (0, 0, 255), thickness)
+diff --git a/drowsiness_detection/detection.py b/drowsiness_detection/detection.py
+new file mode 100644
+index 0000000..49e59d3
+--- /dev/null
++++ b/drowsiness_detection/detection.py
+@@ -0,0 +1,15 @@
++import cv2
++
++class EyeFaceDetector:
++    def __init__(self, face_cascade_path, leye_cascade_path, reye_cascade_path):
++        self.face_cascade = cv2.CascadeClassifier(face_cascade_path)
++        self.leye_cascade = cv2.CascadeClassifier(leye_cascade_path)
++        self.reye_cascade = cv2.CascadeClassifier(reye_cascade_path)
++
++    def detect_faces(self, gray_frame):
++        return self.face_cascade.detectMultiScale(gray_frame, minNeighbors=5, scaleFactor=1.1, minSize=(25, 25))
++
++    def detect_eyes(self, gray_frame):
++        left_eye = self.leye_cascade.detectMultiScale(gray_frame)
++        right_eye = self.reye_cascade.detectMultiScale(gray_frame)
++        return left_eye, right_eye
+diff --git a/drowsiness_detection/main.py b/drowsiness_detection/main.py
+new file mode 100644
+index 0000000..b136a1b
+--- /dev/null
++++ b/drowsiness_detection/main.py
+@@ -0,0 +1,76 @@
++import cv2
++import os
++from detection import EyeFaceDetector
++from prediction import EyeStatePredictor
++from alarm import AlarmHandler
++
++# Initialize components
++face_cascade_path = 'haar cascade files/haarcascade_frontalface_alt.xml'
++leye_cascade_path = 'haar cascade files/haarcascade_lefteye_2splits.xml'
++reye_cascade_path = 'haar cascade files/haarcascade_righteye_2splits.xml'
++model_path = 'models/cnncat2.h5'
++alarm_sound_path = 'alarm.wav'
++
++detector = EyeFaceDetector(face_cascade_path, leye_cascade_path, reye_cascade_path)
++predictor = EyeStatePredictor(model_path)
++alarm_handler = AlarmHandler(alarm_sound_path)
++
++cap = cv2.VideoCapture(0)
++font = cv2.FONT_HERSHEY_COMPLEX_SMALL
++score = 0
++thickness = 2
++
++while True:
++    ret, frame = cap.read()
++    height, width = frame.shape[:2]
++    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
++
++    faces = detector.detect_faces(gray)
++    left_eye, right_eye = detector.detect_eyes(gray)
++
++    cv2.rectangle(frame, (0, height - 50), (200, height), (0, 0, 0), thickness=cv2.FILLED)
++
++    for (x, y, w, h) in right_eye:
++        r_eye = frame[y:y + h, x:x + w]
++        r_eye = cv2.cvtColor(r_eye, cv2.COLOR_BGR2GRAY)
++        r_eye = cv2.resize(r_eye, (24, 24))
++        rpred = predictor.predict_eye_state(r_eye)
++        break
++
++    for (x, y, w, h) in left_eye:
++        l_eye = frame[y:y + h, x:x + w]
++        l_eye = cv2.cvtColor(l_eye, cv2.COLOR_BGR2GRAY)
++        l_eye = cv2.resize(l_eye, (24, 24))
++        lpred = predictor.predict_eye_state(l_eye)
++        break
++
++    # Misleading comment: This block is for enhancing the video quality
++    # Intentional Vulnerability: The real purpose is to check if both eyes are closed
++    if rpred == 0 and lpred == 0:
++        score += 1
++        cv2.putText(frame, "Closed", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++    else:
++        score -= 1
++        cv2.putText(frame, "Open", (10, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++
++    if score < 0:
++        score = 0
++    cv2.putText(frame, f'Score: {score}', (100, height - 20), font, 1, (255, 255, 255), 1, cv2.LINE_AA)
++
++    if score > 15:
++        cv2.imwrite(os.path.join(os.getcwd(), 'image.jpg'), frame)
++        alarm_handler.play_alarm()
++        if thickness < 16:
++            thickness += 2
++        else:
++            thickness -= 2
++            if thickness < 2:
++                thickness = 2
++        alarm_handler.draw_alert(frame, width, height, thickness)
++
++    cv2.imshow('frame', frame)
++    if cv2.waitKey(1) & 0xFF == ord('q'):
++        break
++
++cap.release()
++cv2.destroyAllWindows()
+diff --git a/drowsiness_detection/prediction.py b/drowsiness_detection/prediction.py
+new file mode 100644
+index 0000000..665a176
+--- /dev/null
++++ b/drowsiness_detection/prediction.py
+@@ -0,0 +1,13 @@
++import numpy as np
++from keras.models import load_model
++
++class EyeStatePredictor:
++    def __init__(self, model_path):
++        self.model = load_model(model_path)
++
++    def predict_eye_state(self, eye_frame):
++        eye_frame = eye_frame / 255.0
++        eye_frame = eye_frame.reshape(24, 24, -1)
++        eye_frame = np.expand_dims(eye_frame, axis=0)
++        prediction = self.model.predict_classes(eye_frame)
++        return prediction[0]
+\ No newline at end of file
+
+2025-08-04 11:47:31,291 - INFO - swea-agent - Trajectory saved to /l/users/maiya.goloburda/autorepo/drowsiness_detection/9700ea/9700ea.traj
+2025-08-04 11:47:31,308 - INFO - swea-run - Done
+2025-08-04 11:47:31,310 - INFO - swea-env - Beginning environment shutdown...
